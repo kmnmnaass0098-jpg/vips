@@ -1,284 +1,309 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ملف الأعمال | حامد الصحراني</title>
-    <style>
-        :root {
-            --bg-color: #121214;
-            --card-bg: rgba(255, 255, 255, 0.03);
-            --border-color: rgba(212, 175, 55, 0.2);
-            --accent-primary: #d4af37; /* لون ذهبي ناعم */
-            --accent-secondary: #e0a96d; /* برونزي ناعم */
-            --text-main: #f3f4f6;
-            --text-muted: #9ca3af;
-        }
 
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-        }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
 
-        body {
-            background-color: var(--bg-color);
-            color: var(--text-main);
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            overflow-x: hidden;
-            padding: 20px;
-        }
+<title>Hamed Alsahrani | Cybersecurity Portfolio</title>
 
-        /* تأثير الخلفية المتحركة */
-        .background-glow {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: radial-gradient(circle at 50% 20%, rgba(212, 175, 55, 0.05) 0%, transparent 50%),
-                        radial-gradient(circle at 80% 80%, rgba(224, 169, 109, 0.04) 0%, transparent 40%);
-            z-index: -1;
-        }
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
 
-        .container {
-            max-width: 1100px;
-            width: 100%;
-            margin: 0 auto;
-        }
+<link rel="stylesheet" href="style.css">
 
-        /* الهيدر والشعار المتحرك */
-        header {
-            text-align: center;
-            padding: 40px 0;
-            position: relative;
-        }
-
-        .logo-container {
-            width: 100px;
-            height: 100px;
-            margin: 0 auto 20px;
-            border-radius: 50%;
-            background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            box-shadow: 0 0 30px rgba(212, 175, 55, 0.3);
-            animation: pulseLogo 3s infinite ease-in-out;
-        }
-
-        .logo-text {
-            font-size: 2.5rem;
-            font-weight: bold;
-            color: var(--bg-color);
-        }
-
-        h1 {
-            font-size: 2.5rem;
-            color: var(--text-main);
-            margin-bottom: 10px;
-            letter-spacing: 1px;
-        }
-
-        .subtitle {
-            color: var(--accent-primary);
-            font-size: 1.1rem;
-            font-weight: 500;
-        }
-
-        @keyframes pulseLogo {
-            0% { transform: scale(1); box-shadow: 0 0 20px rgba(212, 175, 55, 0.2); }
-            50% { transform: scale(1.05); box-shadow: 0 0 40px rgba(212, 175, 55, 0.4); }
-            100% { transform: scale(1); box-shadow: 0 0 20px rgba(212, 175, 55, 0.2); }
-        }
-
-        /* تخطيط الأقسام */
-        .section-title {
-            font-size: 1.5rem;
-            color: var(--accent-primary);
-            margin: 40px 0 20px;
-            border-right: 4px solid var(--accent-primary);
-            padding-right: 12px;
-        }
-
-        .grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 20px;
-        }
-
-        /* بطاقات الزجاج التفاعلية */
-        .card {
-            background: var(--card-bg);
-            border: 1px solid var(--border-color);
-            padding: 25px;
-            border-radius: 16px;
-            backdrop-filter: blur(10px);
-            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-            position: relative;
-            overflow: hidden;
-        }
-
-        .card:hover {
-            transform: translateY(-8px);
-            border-color: var(--accent-primary);
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5), 0 0 15px rgba(212, 175, 55, 0.1);
-            background: rgba(255, 255, 255, 0.05);
-        }
-
-        .card h3 {
-            font-size: 1.2rem;
-            margin-bottom: 12px;
-            color: var(--text-main);
-        }
-
-        .card p, .card li {
-            color: var(--text-muted);
-            font-size: 0.95rem;
-            line-height: 1.6;
-        }
-
-        ul {
-            list-style-type: none;
-            padding: 0;
-        }
-
-        ul li {
-            position: relative;
-            padding-right: 15px;
-            margin-bottom: 8px;
-        }
-
-        ul li::before {
-            content: "•";
-            color: var(--accent-primary);
-            position: absolute;
-            right: 0;
-            font-weight: bold;
-        }
-
-        .badge {
-            display: inline-block;
-            background: rgba(212, 175, 55, 0.1);
-            color: var(--accent-primary);
-            padding: 4px 10px;
-            border-radius: 20px;
-            font-size: 0.8rem;
-            margin-bottom: 10px;
-            border: 1px solid rgba(212, 175, 55, 0.2);
-        }
-
-        /* تذييل الصفحة */
-        footer {
-            text-align: center;
-            padding: 40px 0;
-            color: var(--text-muted);
-            font-size: 0.9rem;
-            border-top: 1px solid rgba(255, 255, 255, 0.05);
-            margin-top: 50px;
-            width: 100%;
-        }
-    </style>
 </head>
+
 <body>
 
-    <div class="background-glow"></div>
+<div class="cursor"></div>
 
-    <div class="container">
-        <!-- الهيدر -->
-        <header>
-            <div class="logo-container">
-                <span class="logo-text">ح</span>
-            </div>
-            <h1>حامد الصحراني</h1>
-            <p class="subtitle">أخصائي أمن سيبراني | GRC | تطوير الذكاء الاصطناعي والتقنية</p>
-        </header>
+<nav>
 
-        <!-- الخبرات الحكومية -->
-        <div class="section-title">الخبرات المهنية (الجهات الحكومية)</div>
-        <div class="grid">
-            <div class="card">
-                <span class="badge">6 أشهر</span>
-                <h3>مكتبة الملك فهد الوطنية</h3>
-                <p>ممارس أمن سيبراني و GRC:</p>
-                <ul>
-                    <li>تطبيق ومتابعة الالتزام بضوابط الهيئة الوطنية للأمن السيبراني (NCA).</li>
-                    <li>إدارة وتقييم المخاطر السيبرانية وحماية الأصول المعلوماتية.</li>
-                    <li>مراجعة السياسات الأمنية والتدقيق الإداري التقني.</li>
-                </ul>
-            </div>
+<div class="logo">HS</div>
 
-            <div class="card">
-                <span class="badge">6 أشهر</span>
-                <h3>الحرس الملكي</h3>
-                <p>ممارس أمن سيبراني و GRC:</p>
-                <ul>
-                    <li>الالتزام بمعايير الحوكمة والتشريعات الأمنية الصادرة عن (NCA).</li>
-                    <li>مراقبة تدقيق الامتثال الأمني للشبكات والأنظمة.</li>
-                    <li>إعداد تقارير المخاطر ودعم فرق العمليات التقنية.</li>
-                </ul>
-            </div>
-        </div>
+<ul>
 
-        <!-- المشاريع التقنية -->
-        <div class="section-title">المشاريع التقنية</div>
-        <div class="grid">
-            <div class="card">
-                <span class="badge">ابتكار وتطوير</span>
-                <h3>وكلاء الذكاء الاصطناعي (AI Agents)</h3>
-                <p>بناء وتطوير وكلاء ذكاء اصطناعي متقدمة باستخدام أدوات مثل Claude و OpenCode لأتمتة المهام الذكية.</p>
-            </div>
-            <div class="card">
-                <span class="badge">منصة رقمية</span>
-                <h3>منصة الإعلانات الذكية</h3>
-                <p>تطوير منصة متكاملة مخصصة للإعلانات وعرض العقارات والسيارات الفاخرة بأداء عالٍ.</p>
-            </div>
-            <div class="card">
-                <span class="badge">تحليل شبكي</span>
-                <h3>تحليل الباكيتات وفك الهاش</h3>
-                <p>تنفيذ بيئة محاكاة لاختبار الاختراق وتحليل حركة مرور البيانات والباكيتات باستخدام الأدوات المتقدمة.</p>
-            </div>
-        </div>
+<li><a href="#about">About</a></li>
 
-        <!-- الدورات والمهارات -->
-        <div class="section-title">الدورات التدريبية والمهارات</div>
-        <div class="grid">
-            <div class="card">
-                <h3>أكاديمية طويق</h3>
-                <ul>
-                    <li>دورة بناء وكلاء الذكاء الاصطناعي (AI Agents).</li>
-                    <li>المشاركة الفعالة في تحدي طويق.</li>
-                </ul>
-            </div>
+<li><a href="#experience">Experience</a></li>
 
-            <div class="card">
-                <h3>الشبكات والتقنية</h3>
-                <ul>
-                    <li>شهادة CCNAv7 (شبكات وتقنية المعلومات).</li>
-                    <li>دورة 6 أشهر في إدخال البيانات ومعالجة النصوص.</li>
-                    <li>دورتان متخصصتان في اللغة الإنجليزية.</li>
-                </ul>
-            </div>
+<li><a href="#projects">Projects</a></li>
 
-            <div class="card">
-                <h3>الأدوات والمهارات السيبرانية</h3>
-                <p style="margin-top: 10px;">
-                    <strong>أنظمة التشغيل:</strong> Linux, Windows<br>
-                    <strong>أدوات التحليل:</strong> Nmap, Wireshark, Metasploit<br>
-                    <strong>التقنيات:</strong> Hash Cracking, Cloud, OpenCode
-                </p>
-            </div>
-        </div>
+<li><a href="#skills">Skills</a></li>
 
-        <!-- تذييل الصفحة -->
-        <footer>
-            <p>جميع الحقوق محفوظة © 2026 | حامد الصحراني</p>
-        </footer>
-    </div>
+<li><a href="#contact">Contact</a></li>
+
+</ul>
+
+</nav>
+
+<header class="hero">
+
+<div class="hero-content">
+
+<h1>
+
+Hi, I'm
+
+<span>Hamed Alsahrani</span>
+
+</h1>
+
+<h2 id="typing"></h2>
+
+<p>
+
+Cybersecurity • GRC • AI Development
+
+</p>
+
+<a href="#about" class="btn">
+
+Explore Portfolio ↓
+
+</a>
+
+</div>
+
+<div class="hero-bg"></div>
+
+</header>
+
+<section id="about" class="hidden">
+
+<div class="left">
+
+<h2>About Me</h2>
+
+<p>
+
+Passionate about Cybersecurity, Governance, Risk and Compliance (GRC), and Artificial Intelligence.
+
+I enjoy building secure systems, analyzing risks, and creating practical technical solutions.
+
+</p>
+
+</div>
+
+<div class="right">
+
+<div class="glass">
+
+<h3>Focus Areas</h3>
+
+<ul>
+
+<li>Governance</li>
+
+<li>Risk Assessment</li>
+
+<li>Compliance</li>
+
+<li>AI Agents</li>
+
+<li>Linux</li>
+
+<li>Cloud</li>
+
+</ul>
+
+</div>
+
+</div>
+
+</section>
+
+<section id="experience">
+
+<h2 class="title hidden">
+
+Experience
+
+</h2>
+
+<div class="timeline">
+
+<div class="item hidden">
+
+<div class="dot"></div>
+
+<div class="content">
+
+<h3>Royal Guard</h3>
+
+<span>Cybersecurity Internship</span>
+
+<p>
+
+Supported cybersecurity governance activities, reviewed compliance requirements, and participated in security reporting and documentation.
+
+</p>
+
+</div>
+
+</div>
+
+<div class="item hidden">
+
+<div class="dot"></div>
+
+<div class="content">
+
+<h3>King Fahad National Library</h3>
+
+<span>Cybersecurity Internship</span>
+
+<p>
+
+Worked on cybersecurity controls, governance practices, risk evaluation, and documentation aligned with organizational requirements.
+
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<section id="projects">
+
+<h2 class="title hidden">
+
+Featured Projects
+
+</h2>
+
+<div class="cards">
+
+<div class="card hidden">
+
+<h3>AI Agents</h3>
+
+<p>
+
+Developed AI agents to automate workflows and assist with intelligent task execution.
+
+</p>
+
+</div>
+
+<div class="card hidden">
+
+<h3>Advertisement Platform</h3>
+
+<p>
+
+Designed a modern digital platform for luxury real estate and vehicle listings.
+
+</p>
+
+</div>
+
+<div class="card hidden">
+
+<h3>Packet Analysis Lab</h3>
+
+<p>
+
+Created a cybersecurity lab for packet analysis, network monitoring and security testing.
+
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+<section id="skills">
+
+<h2 class="title hidden">
+
+Skills
+
+</h2>
+
+<div class="skills">
+
+<div class="skill hidden">
+
+<span>GRC</span>
+
+<div class="bar">
+
+<div class="fill" style="width:95%"></div>
+
+</div>
+
+</div>
+
+<div class="skill hidden">
+
+<span>NIST CSF</span>
+
+<div class="bar">
+
+<div class="fill" style="width:90%"></div>
+
+</div>
+
+</div>
+
+<div class="skill hidden">
+
+<span>Linux</span>
+
+<div class="bar">
+
+<div class="fill" style="width:90%"></div>
+
+</div>
+
+</div>
+
+<div class="skill hidden">
+
+<span>Python</span>
+
+<div class="bar">
+
+<div class="fill" style="width:80%"></div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<section id="contact">
+
+<h2>
+
+Let's Work Together
+
+</h2>
+
+<p>
+
+Email
+
+</p>
+
+<h3>
+
+kmnmnaass0098@gmail.com
+
+</h3>
+
+</section>
+
+<script src="script.js"></script>
 
 </body>
+
 </html>

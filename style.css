@@ -142,6 +142,7 @@ transition:.3s;
 }
 
 
+
 nav a:hover{
 
 color:#7c3aed;
@@ -150,8 +151,9 @@ color:#7c3aed;
 
 
 
-/* HERO */
 
+
+/* HERO */
 
 .hero{
 
@@ -259,8 +261,9 @@ transform:translateY(-8px) scale(1.05);
 
 
 
-/* SECTIONS */
 
+
+/* SECTIONS */
 
 section{
 
@@ -278,17 +281,15 @@ text-align:center;
 
 margin-bottom:80px;
 
-color:#111827;
-
 }
 
 
 
 
-/* CLOUD BOX */
+
+/* CLOUD DESIGN */
 
 .cloud{
-
 
 background:rgba(255,255,255,.85);
 
@@ -296,9 +297,11 @@ backdrop-filter:blur(25px);
 
 padding:60px;
 
-border-radius:60px;
+border-radius:50px;
 
 position:relative;
+
+overflow:hidden;
 
 box-shadow:
 
@@ -324,6 +327,7 @@ box-shadow:
 
 
 
+/* تأثير غيمة بدون دوائر على النص */
 
 .cloud::before{
 
@@ -331,19 +335,23 @@ content:"";
 
 position:absolute;
 
-width:160px;
+width:250px;
 
-height:160px;
+height:250px;
 
-background:white;
+background:linear-gradient(
+135deg,
+#ddd6fe,
+transparent
+);
 
 border-radius:50%;
 
-top:-70px;
+top:-120px;
 
-left:90px;
+right:-100px;
 
-z-index:-1;
+opacity:.5;
 
 }
 
@@ -355,22 +363,25 @@ content:"";
 
 position:absolute;
 
-width:130px;
+width:180px;
 
-height:130px;
+height:180px;
 
-background:white;
+background:linear-gradient(
+135deg,
+#fde68a,
+transparent
+);
 
 border-radius:50%;
 
-top:-50px;
+bottom:-90px;
 
-right:120px;
+left:-80px;
 
-z-index:-1;
+opacity:.35;
 
 }
-
 
 
 
@@ -382,8 +393,11 @@ line-height:2;
 
 color:#4b5563;
 
-}
+position:relative;
 
+z-index:2;
+
+}
 
 
 
@@ -395,13 +409,17 @@ color:#7c3aed;
 
 margin-bottom:20px;
 
+position:relative;
+
+z-index:2;
+
 }
 
 
 
 
-/* SPLIT RIGHT LEFT */
 
+/* يمين ويسار */
 
 .split{
 
@@ -449,8 +467,9 @@ transform:translateY(-30px);
 
 
 
-/* PROJECTS */
 
+
+/* PROJECTS */
 
 .project{
 
@@ -488,14 +507,16 @@ color:#4b5563;
 
 
 
-/* SKILLS */
 
+
+/* SKILLS */
 
 .skill{
 
 margin-bottom:35px;
 
 }
+
 
 
 .bar{
@@ -526,8 +547,9 @@ background:linear-gradient(
 
 
 
-/* CONTACT */
 
+
+/* CONTACT */
 
 #contact{
 
@@ -557,7 +579,9 @@ color:#7c3aed;
 
 
 
-/* REMOVE HIDING */
+
+
+/* تعطيل الاختفاء */
 
 .hidden{
 
@@ -570,8 +594,8 @@ transform:none;
 
 
 
-/* MOBILE */
 
+/* MOBILE */
 
 @media(max-width:900px){
 
@@ -583,11 +607,13 @@ font-size:45px;
 }
 
 
+
 .hero h2{
 
 font-size:24px;
 
 }
+
 
 
 .split{
@@ -597,11 +623,13 @@ grid-template-columns:1fr;
 }
 
 
+
 .visual{
 
 font-size:90px;
 
 }
+
 
 
 nav ul{
@@ -611,6 +639,7 @@ display:none;
 }
 
 
+
 section{
 
 padding:80px 20px;
@@ -618,11 +647,13 @@ padding:80px 20px;
 }
 
 
+
 .title{
 
 font-size:38px;
 
 }
+
 
 
 .cloud{

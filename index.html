@@ -1,219 +1,284 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ar" dir="rtl">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>HarajX | Marketplace</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ملف الأعمال | حامد الصحراني</title>
+    <style>
+        :root {
+            --bg-color: #121214;
+            --card-bg: rgba(255, 255, 255, 0.03);
+            --border-color: rgba(212, 175, 55, 0.2);
+            --accent-primary: #d4af37; /* لون ذهبي ناعم */
+            --accent-secondary: #e0a96d; /* برونزي ناعم */
+            --text-main: #f3f4f6;
+            --text-muted: #9ca3af;
+        }
 
-  <!-- Google Font -->
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&display=swap" rel="stylesheet">
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
 
-  <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-      font-family: 'Poppins', sans-serif;
-    }
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            overflow-x: hidden;
+            padding: 20px;
+        }
 
-    body {
-      background: #f5f5f5;
-      color: #111;
-    }
+        /* تأثير الخلفية المتحركة */
+        .background-glow {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 50% 20%, rgba(212, 175, 55, 0.05) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 80%, rgba(224, 169, 109, 0.04) 0%, transparent 40%);
+            z-index: -1;
+        }
 
-    /* NAVBAR */
-    header {
-      background: #fff;
-      padding: 20px 60px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      box-shadow: 0 2px 10px rgba(0,0,0,0.05);
-      position: sticky;
-      top: 0;
-      z-index: 100;
-    }
+        .container {
+            max-width: 1100px;
+            width: 100%;
+            margin: 0 auto;
+        }
 
-    header h1 {
-      font-weight: 800;
-      letter-spacing: 1px;
-    }
+        /* الهيدر والشعار المتحرك */
+        header {
+            text-align: center;
+            padding: 40px 0;
+            position: relative;
+        }
 
-    nav a {
-      margin-left: 30px;
-      text-decoration: none;
-      color: #333;
-      font-weight: 500;
-    }
+        .logo-container {
+            width: 100px;
+            height: 100px;
+            margin: 0 auto 20px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 0 30px rgba(212, 175, 55, 0.3);
+            animation: pulseLogo 3s infinite ease-in-out;
+        }
 
-    nav a:hover {
-      color: #000;
-    }
+        .logo-text {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: var(--bg-color);
+        }
 
-    /* HERO */
-    .hero {
-      height: 80vh;
-      background: linear-gradient(to right, #000, #222);
-      color: #fff;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      text-align: center;
-      padding: 20px;
-    }
+        h1 {
+            font-size: 2.5rem;
+            color: var(--text-main);
+            margin-bottom: 10px;
+            letter-spacing: 1px;
+        }
 
-    .hero h2 {
-      font-size: 3.5rem;
-      font-weight: 800;
-      margin-bottom: 20px;
-    }
+        .subtitle {
+            color: var(--accent-primary);
+            font-size: 1.1rem;
+            font-weight: 500;
+        }
 
-    .hero p {
-      max-width: 600px;
-      opacity: 0.8;
-      margin-bottom: 30px;
-    }
+        @keyframes pulseLogo {
+            0% { transform: scale(1); box-shadow: 0 0 20px rgba(212, 175, 55, 0.2); }
+            50% { transform: scale(1.05); box-shadow: 0 0 40px rgba(212, 175, 55, 0.4); }
+            100% { transform: scale(1); box-shadow: 0 0 20px rgba(212, 175, 55, 0.2); }
+        }
 
-    .hero button {
-      padding: 15px 40px;
-      border: none;
-      border-radius: 30px;
-      background: #fff;
-      color: #000;
-      font-size: 1rem;
-      cursor: pointer;
-      transition: 0.3s;
-    }
+        /* تخطيط الأقسام */
+        .section-title {
+            font-size: 1.5rem;
+            color: var(--accent-primary);
+            margin: 40px 0 20px;
+            border-right: 4px solid var(--accent-primary);
+            padding-right: 12px;
+        }
 
-    .hero button:hover {
-      transform: scale(1.05);
-    }
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
 
-    /* MARKETPLACE */
-    .marketplace {
-      padding: 80px 60px;
-    }
+        /* بطاقات الزجاج التفاعلية */
+        .card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            padding: 25px;
+            border-radius: 16px;
+            backdrop-filter: blur(10px);
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            position: relative;
+            overflow: hidden;
+        }
 
-    .marketplace h3 {
-      font-size: 2rem;
-      margin-bottom: 40px;
-    }
+        .card:hover {
+            transform: translateY(-8px);
+            border-color: var(--accent-primary);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5), 0 0 15px rgba(212, 175, 55, 0.1);
+            background: rgba(255, 255, 255, 0.05);
+        }
 
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-      gap: 30px;
-    }
+        .card h3 {
+            font-size: 1.2rem;
+            margin-bottom: 12px;
+            color: var(--text-main);
+        }
 
-    .card {
-      background: #fff;
-      border-radius: 20px;
-      padding: 20px;
-      box-shadow: 0 10px 30px rgba(0,0,0,0.05);
-      transition: 0.3s;
-    }
+        .card p, .card li {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
 
-    .card:hover {
-      transform: translateY(-5px);
-      box-shadow: 0 20px 40px rgba(0,0,0,0.08);
-    }
+        ul {
+            list-style-type: none;
+            padding: 0;
+        }
 
-    .image {
-      height: 160px;
-      background: #ddd;
-      border-radius: 15px;
-      margin-bottom: 15px;
-    }
+        ul li {
+            position: relative;
+            padding-right: 15px;
+            margin-bottom: 8px;
+        }
 
-    .card h4 {
-      margin-bottom: 5px;
-    }
+        ul li::before {
+            content: "•";
+            color: var(--accent-primary);
+            position: absolute;
+            right: 0;
+            font-weight: bold;
+        }
 
-    .price {
-      color: #777;
-      font-size: 0.9rem;
-    }
+        .badge {
+            display: inline-block;
+            background: rgba(212, 175, 55, 0.1);
+            color: var(--accent-primary);
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            margin-bottom: 10px;
+            border: 1px solid rgba(212, 175, 55, 0.2);
+        }
 
-    /* FOOTER */
-    footer {
-      background: #111;
-      color: #aaa;
-      text-align: center;
-      padding: 30px;
-      margin-top: 60px;
-    }
-
-    footer span {
-      color: #fff;
-    }
-
-    /* RESPONSIVE */
-    @media (max-width: 600px) {
-      header {
-        padding: 20px;
-      }
-      .hero h2 {
-        font-size: 2.5rem;
-      }
-    }
-  </style>
+        /* تذييل الصفحة */
+        footer {
+            text-align: center;
+            padding: 40px 0;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            margin-top: 50px;
+            width: 100%;
+        }
+    </style>
 </head>
 <body>
 
-  <!-- NAVBAR -->
-  <header>
-    <h1>HarajX</h1>
-    <nav>
-      <a href="#">Home</a>
-      <a href="#">Marketplace</a>
-      <a href="#">Sell</a>
-      <a href="#">Login</a>
-    </nav>
-  </header>
+    <div class="background-glow"></div>
 
-  <!-- HERO -->
-  <section class="hero">
-    <h2>Buy & Sell Anything</h2>
-    <p>The modern marketplace for cars, phones, real estate, and more.</p>
-    <button>Browse Listings</button>
-  </section>
+    <div class="container">
+        <!-- الهيدر -->
+        <header>
+            <div class="logo-container">
+                <span class="logo-text">ح</span>
+            </div>
+            <h1>حامد الصحراني</h1>
+            <p class="subtitle">أخصائي أمن سيبراني | GRC | تطوير الذكاء الاصطناعي والتقنية</p>
+        </header>
 
-  <!-- MARKETPLACE -->
-  <section class="marketplace">
-    <h3>Latest Listings</h3>
+        <!-- الخبرات الحكومية -->
+        <div class="section-title">الخبرات المهنية (الجهات الحكومية)</div>
+        <div class="grid">
+            <div class="card">
+                <span class="badge">6 أشهر</span>
+                <h3>مكتبة الملك فهد الوطنية</h3>
+                <p>ممارس أمن سيبراني و GRC:</p>
+                <ul>
+                    <li>تطبيق ومتابعة الالتزام بضوابط الهيئة الوطنية للأمن السيبراني (NCA).</li>
+                    <li>إدارة وتقييم المخاطر السيبرانية وحماية الأصول المعلوماتية.</li>
+                    <li>مراجعة السياسات الأمنية والتدقيق الإداري التقني.</li>
+                </ul>
+            </div>
 
-    <div class="grid">
-      <div class="card">
-        <div class="image"></div>
-        <h4>BMW 2022</h4>
-        <p class="price">120,000 SAR</p>
-      </div>
+            <div class="card">
+                <span class="badge">6 أشهر</span>
+                <h3>الحرس الملكي</h3>
+                <p>ممارس أمن سيبراني و GRC:</p>
+                <ul>
+                    <li>الالتزام بمعايير الحوكمة والتشريعات الأمنية الصادرة عن (NCA).</li>
+                    <li>مراقبة تدقيق الامتثال الأمني للشبكات والأنظمة.</li>
+                    <li>إعداد تقارير المخاطر ودعم فرق العمليات التقنية.</li>
+                </ul>
+            </div>
+        </div>
 
-      <div class="card">
-        <div class="image"></div>
-        <h4>iPhone 14 Pro</h4>
-        <p class="price">4,500 SAR</p>
-      </div>
+        <!-- المشاريع التقنية -->
+        <div class="section-title">المشاريع التقنية</div>
+        <div class="grid">
+            <div class="card">
+                <span class="badge">ابتكار وتطوير</span>
+                <h3>وكلاء الذكاء الاصطناعي (AI Agents)</h3>
+                <p>بناء وتطوير وكلاء ذكاء اصطناعي متقدمة باستخدام أدوات مثل Claude و OpenCode لأتمتة المهام الذكية.</p>
+            </div>
+            <div class="card">
+                <span class="badge">منصة رقمية</span>
+                <h3>منصة الإعلانات الذكية</h3>
+                <p>تطوير منصة متكاملة مخصصة للإعلانات وعرض العقارات والسيارات الفاخرة بأداء عالٍ.</p>
+            </div>
+            <div class="card">
+                <span class="badge">تحليل شبكي</span>
+                <h3>تحليل الباكيتات وفك الهاش</h3>
+                <p>تنفيذ بيئة محاكاة لاختبار الاختراق وتحليل حركة مرور البيانات والباكيتات باستخدام الأدوات المتقدمة.</p>
+            </div>
+        </div>
 
-      <div class="card">
-        <div class="image"></div>
-        <h4>Luxury Apartment</h4>
-        <p class="price">850,000 SAR</p>
-      </div>
+        <!-- الدورات والمهارات -->
+        <div class="section-title">الدورات التدريبية والمهارات</div>
+        <div class="grid">
+            <div class="card">
+                <h3>أكاديمية طويق</h3>
+                <ul>
+                    <li>دورة بناء وكلاء الذكاء الاصطناعي (AI Agents).</li>
+                    <li>المشاركة الفعالة في تحدي طويق.</li>
+                </ul>
+            </div>
 
-      <div class="card">
-        <div class="image"></div>
-        <h4>Gaming Laptop</h4>
-        <p class="price">6,200 SAR</p>
-      </div>
+            <div class="card">
+                <h3>الشبكات والتقنية</h3>
+                <ul>
+                    <li>شهادة CCNAv7 (شبكات وتقنية المعلومات).</li>
+                    <li>دورة 6 أشهر في إدخال البيانات ومعالجة النصوص.</li>
+                    <li>دورتان متخصصتان في اللغة الإنجليزية.</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h3>الأدوات والمهارات السيبرانية</h3>
+                <p style="margin-top: 10px;">
+                    <strong>أنظمة التشغيل:</strong> Linux, Windows<br>
+                    <strong>أدوات التحليل:</strong> Nmap, Wireshark, Metasploit<br>
+                    <strong>التقنيات:</strong> Hash Cracking, Cloud, OpenCode
+                </p>
+            </div>
+        </div>
+
+        <!-- تذييل الصفحة -->
+        <footer>
+            <p>جميع الحقوق محفوظة © 2026 | حامد الصحراني</p>
+        </footer>
     </div>
-  </section>
-
-  <!-- FOOTER -->
-  <footer>
-    © 2026 <span>HarajX</span> — All rights reserved
-  </footer>
 
 </body>
 </html>

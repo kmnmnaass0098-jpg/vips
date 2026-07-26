@@ -8,38 +8,17 @@ scroll-behavior:smooth;
 
 body{
 
-background:#050816;
-color:white;
+background:#f8fafc;
+color:#111827;
 overflow-x:hidden;
 
 }
 
 
-/* شبكة خلفية */
+
+/* خلفية ناعمة */
 
 body:before{
-
-content:"";
-
-position:fixed;
-
-inset:0;
-
-background-image:
-linear-gradient(#1e293b22 1px,transparent 1px),
-linear-gradient(90deg,#1e293b22 1px,transparent 1px);
-
-background-size:50px 50px;
-
-z-index:-2;
-
-}
-
-
-
-/* Glow */
-
-body:after{
 
 content:"";
 
@@ -48,30 +27,42 @@ position:fixed;
 width:600px;
 height:600px;
 
-background:#06b6d433;
+background:#c4b5fd;
 
 filter:blur(120px);
 
 top:-200px;
-right:-200px;
+left:-200px;
 
 z-index:-1;
 
-animation:float 10s infinite alternate;
+opacity:.5;
 
 }
 
 
-@keyframes float{
 
-to{
+body:after{
 
-transform:translate(-200px,200px);
+content:"";
+
+position:fixed;
+
+width:500px;
+height:500px;
+
+background:#fde68a;
+
+filter:blur(130px);
+
+bottom:-200px;
+right:-150px;
+
+z-index:-1;
+
+opacity:.5;
 
 }
-
-}
-
 
 
 
@@ -85,63 +76,55 @@ top:0;
 
 width:100%;
 
-padding:25px 8%;
+padding:25px 10%;
 
 display:flex;
 
 justify-content:space-between;
 
-align-items:center;
-
-background:#050816aa;
+background:#ffffffaa;
 
 backdrop-filter:blur(20px);
 
-z-index:999;
-
-border-bottom:1px solid #ffffff15;
+z-index:1000;
 
 }
 
 
 .logo{
 
-font-size:35px;
+font-size:32px;
 
 font-weight:900;
 
-color:#22d3ee;
+color:#7c3aed;
 
 }
+
 
 
 nav ul{
 
 display:flex;
 
-gap:35px;
+gap:30px;
 
 list-style:none;
 
 }
 
 
+
 nav a{
 
-color:#cbd5e1;
-
 text-decoration:none;
+
+color:#374151;
 
 font-weight:600;
 
 }
 
-
-nav a:hover{
-
-color:#22d3ee;
-
-}
 
 
 
@@ -160,349 +143,270 @@ justify-content:center;
 
 text-align:center;
 
-position:relative;
-
 }
+
 
 
 .hero h1{
 
-font-size:80px;
+font-size:75px;
 
 font-weight:900;
-
-letter-spacing:-3px;
 
 }
 
 
 .hero h1 span{
 
-color:#22d3ee;
-
-text-shadow:0 0 40px #22d3ee;
+color:#7c3aed;
 
 }
+
 
 
 .hero h2{
 
-font-size:35px;
+font-size:32px;
 
-color:#38bdf8;
+color:#9333ea;
 
-margin:25px;
+margin:20px;
 
 }
+
 
 
 .hero p{
 
-font-size:20px;
-
-color:#94a3b8;
-
-max-width:850px;
+max-width:800px;
 
 margin:auto;
 
-}
+font-size:20px;
 
+color:#6b7280;
+
+}
 
 
 
 .btn{
 
-margin-top:40px;
-
 display:inline-block;
+
+margin-top:40px;
 
 padding:18px 45px;
 
-border-radius:100px;
+border-radius:50px;
 
-background:linear-gradient(
-90deg,
-#2563eb,
-#06b6d4
-);
+background:#7c3aed;
 
 color:white;
 
 text-decoration:none;
 
-font-weight:800;
-
-box-shadow:0 0 40px #06b6d455;
-
-transition:.4s;
-
-}
-
-
-.btn:hover{
-
-transform:scale(1.1);
+font-weight:bold;
 
 }
 
 
 
-
-
-/* SECTIONS */
+/* الأقسام */
 
 
 section{
 
-padding:120px 10%;
+padding:100px 12%;
 
 }
+
 
 
 .title{
 
-font-size:55px;
+font-size:50px;
 
 text-align:center;
 
 margin-bottom:70px;
 
-color:#fff;
-
 }
 
 
 
 
-/* ABOUT */
+/* تصميم السحابة */
 
-#about p{
+.cloud{
 
-font-size:22px;
+background:white;
 
-line-height:2;
+border-radius:60px;
 
-color:#cbd5e1;
+padding:50px;
 
-max-width:1000px;
+box-shadow:
 
-margin:auto;
-
-text-align:center;
-
-}
-
-
-
-
-/* EXPERIENCE */
-
-
-.timeline{
-
-max-width:900px;
-
-margin:auto;
-
-border-left:2px solid #22d3ee;
-
-padding-left:40px;
-
-}
-
-
-.item{
-
-margin-bottom:70px;
+0 30px 80px rgba(0,0,0,.08);
 
 position:relative;
 
 }
 
 
-.item:before{
+
+.cloud:before{
 
 content:"";
 
 position:absolute;
 
-left:-51px;
+width:120px;
 
-top:10px;
+height:120px;
 
-width:20px;
-
-height:20px;
-
-background:#22d3ee;
+background:white;
 
 border-radius:50%;
 
-box-shadow:0 0 30px #22d3ee;
+top:-50px;
+
+left:100px;
 
 }
 
 
 
-.content{
-
-background:linear-gradient(
-145deg,
-#111827,
-#020617
-);
-
-padding:35px;
-
-border-radius:25px;
-
-border:1px solid #ffffff15;
-
-box-shadow:
-0 20px 60px #0008;
-
-}
-
-
-
-.content h3{
-
-font-size:30px;
-
-color:#22d3ee;
-
-}
-
-
-
-
-/* PROJECTS */
-
-.cards{
-
-display:grid;
-
-grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
-
-gap:40px;
-
-}
-
-
-.card{
-
-min-height:250px;
-
-padding:40px;
-
-background:
-
-linear-gradient(
-145deg,
-rgba(15,23,42,.8),
-rgba(2,6,23,.9)
-);
-
-
-border-radius:30px;
-
-border:1px solid #22d3ee22;
-
-transition:.5s;
-
-position:relative;
-
-overflow:hidden;
-
-}
-
-
-
-.card:before{
+.cloud:after{
 
 content:"";
 
 position:absolute;
 
-width:200px;
-height:200px;
+width:100px;
 
-background:#22d3ee;
+height:100px;
 
-filter:blur(100px);
+background:white;
 
-opacity:.2;
+border-radius:50%;
 
-}
+top:-40px;
 
-
-.card:hover{
-
-transform:translateY(-20px);
-
-border-color:#22d3ee;
+right:150px;
 
 }
 
 
 
 
-.card h3{
 
-font-size:28px;
+/* يمين ويسار */
 
-color:#22d3ee;
 
-margin-bottom:20px;
+.split{
+
+display:flex;
+
+align-items:center;
+
+gap:80px;
+
+margin-bottom:100px;
+
+}
+
+
+
+.split .text{
+
+flex:1;
+
+font-size:20px;
+
+line-height:2;
+
+}
+
+
+
+.split .visual{
+
+flex:1;
 
 }
 
 
 
 
-.card p{
+/* المشاريع */
 
-color:#cbd5e1;
+.project{
+
+display:flex;
+
+justify-content:space-between;
+
+align-items:center;
+
+padding:50px 0;
+
+border-bottom:1px solid #e5e7eb;
+
+}
+
+
+
+.project:nth-child(even){
+
+flex-direction:row-reverse;
+
+}
+
+
+
+.project h3{
+
+font-size:35px;
+
+color:#7c3aed;
+
+}
+
+
+
+.project p{
 
 font-size:18px;
 
-}
+color:#6b7280;
 
-
-
-
-/* SKILLS */
-
-
-.skills{
-
-max-width:900px;
-
-margin:auto;
+max-width:500px;
 
 }
 
+
+
+
+/* المهارات */
 
 .skill{
 
-margin-bottom:35px;
+margin-bottom:30px;
 
 }
 
 
 .bar{
 
-height:14px;
+height:12px;
 
-background:#1e293b;
+background:#e5e7eb;
 
-border-radius:50px;
-
-overflow:hidden;
+border-radius:20px;
 
 }
-
 
 
 .fill{
@@ -511,51 +415,43 @@ height:100%;
 
 background:linear-gradient(
 90deg,
-#2563eb,
-#22d3ee
+#7c3aed,
+#ec4899
 );
 
-box-shadow:0 0 20px #22d3ee;
+border-radius:20px;
 
 }
 
 
 
 
-/* CONTACT */
+/* حركة الظهور */
 
 
-#contact{
+.hidden{
 
-text-align:center;
+opacity:0;
 
-}
+transform:translateX(-80px);
 
-
-#contact h2{
-
-font-size:60px;
+transition:1s;
 
 }
 
 
-#contact p{
+.show{
 
-font-size:22px;
+opacity:1;
 
-color:#22d3ee;
-
-margin-top:20px;
+transform:translateX(0);
 
 }
 
 
 
-
-/* MOBILE */
 
 @media(max-width:800px){
-
 
 .hero h1{
 
@@ -564,9 +460,10 @@ font-size:45px;
 }
 
 
-.hero h2{
+.split,
+.project{
 
-font-size:22px;
+flex-direction:column;
 
 }
 
@@ -576,13 +473,5 @@ nav ul{
 display:none;
 
 }
-
-
-.title{
-
-font-size:40px;
-
-}
-
 
 }

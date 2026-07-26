@@ -10,16 +10,14 @@ scroll-behavior:smooth;
 body{
 
 background:#f8fafc;
-
 color:#111827;
-
 overflow-x:hidden;
 
 }
 
 
 
-/* خلفية ناعمة */
+/* BACKGROUND */
 
 body::before{
 
@@ -28,7 +26,6 @@ content:"";
 position:fixed;
 
 width:700px;
-
 height:700px;
 
 background:#ddd6fe;
@@ -36,7 +33,6 @@ background:#ddd6fe;
 filter:blur(140px);
 
 top:-250px;
-
 left:-200px;
 
 opacity:.7;
@@ -54,7 +50,6 @@ content:"";
 position:fixed;
 
 width:600px;
-
 height:600px;
 
 background:#fde68a;
@@ -62,7 +57,6 @@ background:#fde68a;
 filter:blur(150px);
 
 bottom:-250px;
-
 right:-200px;
 
 opacity:.5;
@@ -73,19 +67,20 @@ z-index:-2;
 
 
 
-/* NAVIGATION */
+
+
+/* NAV */
 
 nav{
 
 position:fixed;
 
 top:0;
-
 left:0;
 
 width:100%;
 
-padding:25px 10%;
+padding:22px 8%;
 
 display:flex;
 
@@ -97,7 +92,7 @@ background:rgba(255,255,255,.75);
 
 backdrop-filter:blur(20px);
 
-border-bottom:1px solid #ffffff;
+border-bottom:1px solid rgba(255,255,255,.8);
 
 z-index:1000;
 
@@ -107,7 +102,7 @@ z-index:1000;
 
 .logo{
 
-font-size:35px;
+font-size:34px;
 
 font-weight:900;
 
@@ -157,7 +152,7 @@ color:#7c3aed;
 
 .hero{
 
-height:100vh;
+min-height:100vh;
 
 display:flex;
 
@@ -167,7 +162,7 @@ justify-content:center;
 
 text-align:center;
 
-padding:30px;
+padding:120px 30px 60px;
 
 }
 
@@ -175,7 +170,7 @@ padding:30px;
 
 .hero h1{
 
-font-size:80px;
+font-size:clamp(40px,6vw,80px);
 
 font-weight:900;
 
@@ -197,7 +192,7 @@ text-shadow:0 15px 40px #c4b5fd;
 
 .hero h2{
 
-font-size:35px;
+font-size:clamp(22px,3vw,35px);
 
 color:#9333ea;
 
@@ -213,7 +208,7 @@ max-width:850px;
 
 margin:15px auto;
 
-font-size:20px;
+font-size:clamp(16px,2vw,20px);
 
 color:#6b7280;
 
@@ -255,7 +250,7 @@ transition:.4s;
 
 .btn:hover{
 
-transform:translateY(-8px) scale(1.05);
+transform:translateY(-8px);
 
 }
 
@@ -267,7 +262,7 @@ transform:translateY(-8px) scale(1.05);
 
 section{
 
-padding:120px 12%;
+padding:120px 10%;
 
 }
 
@@ -275,7 +270,7 @@ padding:120px 12%;
 
 .title{
 
-font-size:55px;
+font-size:clamp(32px,4vw,55px);
 
 text-align:center;
 
@@ -287,11 +282,11 @@ margin-bottom:80px;
 
 
 
-/* CLOUD DESIGN */
+/* CLOUD */
 
 .cloud{
 
-background:rgba(255,255,255,.85);
+background:rgba(255,255,255,.88);
 
 backdrop-filter:blur(25px);
 
@@ -317,17 +312,15 @@ transition:.5s;
 
 .cloud:hover{
 
-transform:translateY(-10px);
+transform:translateY(-8px);
 
 box-shadow:
 
-0 50px 120px rgba(124,58,237,.18);
+0 50px 120px rgba(124,58,237,.2);
 
 }
 
 
-
-/* تأثير غيمة بدون دوائر على النص */
 
 .cloud::before{
 
@@ -335,23 +328,19 @@ content:"";
 
 position:absolute;
 
-width:250px;
+width:260px;
 
-height:250px;
+height:260px;
 
-background:linear-gradient(
-135deg,
-#ddd6fe,
-transparent
-);
+background:#ddd6fe;
 
 border-radius:50%;
 
-top:-120px;
+top:-150px;
 
 right:-100px;
 
-opacity:.5;
+opacity:.35;
 
 }
 
@@ -363,23 +352,19 @@ content:"";
 
 position:absolute;
 
-width:180px;
+width:200px;
 
-height:180px;
+height:200px;
 
-background:linear-gradient(
-135deg,
-#fde68a,
-transparent
-);
+background:#fde68a;
 
 border-radius:50%;
 
-bottom:-90px;
+bottom:-120px;
 
 left:-80px;
 
-opacity:.35;
+opacity:.25;
 
 }
 
@@ -387,15 +372,15 @@ opacity:.35;
 
 .cloud p{
 
+position:relative;
+
+z-index:2;
+
 font-size:20px;
 
 line-height:2;
 
 color:#4b5563;
-
-position:relative;
-
-z-index:2;
 
 }
 
@@ -403,15 +388,15 @@ z-index:2;
 
 .cloud h3{
 
+position:relative;
+
+z-index:2;
+
 font-size:32px;
 
 color:#7c3aed;
 
 margin-bottom:20px;
-
-position:relative;
-
-z-index:2;
 
 }
 
@@ -419,17 +404,17 @@ z-index:2;
 
 
 
-/* يمين ويسار */
+/* RIGHT LEFT */
 
 .split{
 
 display:grid;
 
-grid-template-columns:1fr 1fr;
+grid-template-columns:repeat(2,1fr);
 
 align-items:center;
 
-gap:100px;
+gap:80px;
 
 margin-bottom:120px;
 
@@ -459,7 +444,7 @@ transform:translateY(0);
 
 to{
 
-transform:translateY(-30px);
+transform:translateY(-25px);
 
 }
 
@@ -483,7 +468,7 @@ border-bottom:1px solid #e5e7eb;
 
 .project h3{
 
-font-size:45px;
+font-size:clamp(28px,4vw,45px);
 
 color:#7c3aed;
 
@@ -497,7 +482,7 @@ margin-bottom:25px;
 
 max-width:800px;
 
-font-size:21px;
+font-size:20px;
 
 line-height:2;
 
@@ -571,7 +556,7 @@ margin:auto;
 
 #contact p{
 
-font-size:22px;
+font-size:20px;
 
 color:#7c3aed;
 
@@ -580,8 +565,6 @@ color:#7c3aed;
 
 
 
-
-/* تعطيل الاختفاء */
 
 .hidden{
 
@@ -595,41 +578,60 @@ transform:none;
 
 
 
-/* MOBILE */
-
-@media(max-width:900px){
 
 
-.hero h1{
+/* TABLET */
 
-font-size:45px;
-
-}
+@media(max-width:1000px){
 
 
+section{
 
-.hero h2{
-
-font-size:24px;
+padding:90px 6%;
 
 }
-
 
 
 .split{
 
-grid-template-columns:1fr;
+gap:40px;
 
 }
-
 
 
 .visual{
 
-font-size:90px;
+font-size:110px;
 
 }
 
+
+}
+
+
+
+
+
+
+
+/* MOBILE */
+
+@media(max-width:768px){
+
+
+nav{
+
+padding:18px 25px;
+
+}
+
+
+
+.logo{
+
+font-size:28px;
+
+}
 
 
 nav ul{
@@ -640,9 +642,33 @@ display:none;
 
 
 
+.hero{
+
+padding:120px 20px 60px;
+
+}
+
+
+
+.hero h1{
+
+letter-spacing:-1px;
+
+}
+
+
+
+.btn{
+
+padding:15px 35px;
+
+}
+
+
+
 section{
 
-padding:80px 20px;
+padding:70px 20px;
 
 }
 
@@ -650,7 +676,7 @@ padding:80px 20px;
 
 .title{
 
-font-size:38px;
+margin-bottom:50px;
 
 }
 
@@ -658,8 +684,121 @@ font-size:38px;
 
 .cloud{
 
-padding:35px;
+padding:35px 25px;
+
+border-radius:35px;
 
 }
+
+
+
+.cloud h3{
+
+font-size:25px;
+
+}
+
+
+
+.cloud p{
+
+font-size:16px;
+
+line-height:1.9;
+
+}
+
+
+
+.split{
+
+display:flex;
+
+flex-direction:column;
+
+gap:35px;
+
+margin-bottom:70px;
+
+}
+
+
+
+.visual{
+
+font-size:80px;
+
+}
+
+
+
+.project{
+
+padding:45px 0;
+
+}
+
+
+
+.project p{
+
+font-size:16px;
+
+}
+
+
+
+#contact p{
+
+font-size:16px;
+
+word-break:break-word;
+
+}
+
+
+
+}
+
+
+
+
+
+
+
+/* SMALL PHONES */
+
+@media(max-width:400px){
+
+
+.hero h1{
+
+font-size:34px;
+
+}
+
+
+
+.hero h2{
+
+font-size:18px;
+
+}
+
+
+
+.cloud{
+
+padding:25px 18px;
+
+}
+
+
+.title{
+
+font-size:30px;
+
+}
+
 
 }
